@@ -1,85 +1,147 @@
 # DartMark
 
-Internal project name. The public placeholder is **Catalog de artă**.
-This repository is independent of Outwhere.
+Internal project name. The public placeholder is **Catalog de artă**. This
+repository is independent of Outwhere. The website is entirely static; the
+artwork manager is a separate local authoring utility.
 
-## Current functionality
+## Commands and requirements
 
-The catalogue reads `data/artworks.json` in file order. Each reusable artwork
-card links to `/artworks/<slug>/`. One route template generates all artwork
-pages, including title/description metadata, catalogue navigation, a native PDF
-preview and a separate original-PDF link that opens in a new tab.
+Use Node.js **26.x** (verified locally with 26.11.1 / npm 11.20.0). Restore the
+committed dependency versions with `npm ci`; no environment variables, accounts
+or external font/image services are required. Next.js 16.4.6, React 19.3.0,
+Tailwind CSS 4.3.3 and the existing lockfile/dependencies are retained.
 
-The homepage never embeds or loads full PDFs. An omitted thumbnail shows a
-neutral placeholder. Supplied thumbnails are served locally with unoptimized
-Next.js Image, without an image optimization server. No custom Client Components,
-external requests, databases or extra packages are used.
+| Command | Purpose | Address/output |
+| --- | --- | --- |
+| `npm run dev` | Next.js development with data validation | http://localhost:3001 |
+| `npm run artworks:manage` | Local artwork authoring | http://127.0.0.1:3002 |
+| `npm run build` | Validate, prerender and audit the complete static website | `out/` |
+| `npm run preview` | Read-only static production preview | http://localhost:3003 |
+| `npm start` | Alias for the static production preview | http://localhost:3003 |
 
-## Catalogue pagination — Milestone 4.2.1
+Stop each server with Ctrl+C in its terminal. The preview needs a successful
+build first. It serves only `out/`, without a running Next.js application server.
+Development, authoring and preview use different ports.
 
-The public catalogue uses client-side pagination with **12, 24, 48 or 96**
-artworks per page (12 by default). The selector, visible range and total count
-remain available for a single page or an empty catalogue. First, previous,
-numbered, next and last controls appear only when there is more than one page.
-Numbered controls use a bounded window with ellipses for longer catalogues.
+## Static production export — Milestone 4.3
 
-Pagination is stored in URL parameters, for example `/?page=2&pageSize=24`.
-Changing page size starts at page 1. Page changes move focus and scroll to the
-catalogue's main content; browser Back/Forward also follow URL state. Artwork
-links carry the two parameters, and the detail page's **Înapoi la catalog** link
-returns to that page and size. Direct artwork URLs without these parameters
-return to the default catalogue. No session storage or global preference is used.
+`next.config.ts` uses `output: "export"` and `trailingSlash: true`. Each permanent
+artwork route is emitted as `out/artworks/<slug>/index.html`, using the existing
+`generateStaticParams()`. `dynamicParams = false` and `notFound()` guard unknown
+artworks. Cache Components and Partial Prefetching remain disabled to preserve
+the installed version's route compatibility.
 
-Invalid, repeated, negative or unsupported parameters are normalized without
-adding history entries. Out-of-range pages clamp to the current last page after
-a catalogue change. Empty catalogues show `0 din 0 lucrări`, `Pagina 0 din 0`
-and the page-size selector, with no navigation buttons.
+The build recreates `out/`; deleted pages and obsolete public assets disappear
+from the next successful export. Do not copy a new export over an old hosted
+directory without removing stale destination files. Deploy the complete current
+`out/` contents, including `_next/` and Next.js `.txt` navigation payloads.
+A conventional static host needs directory indexes, trailing-slash handling,
+correct MIME types and `404.html` with HTTP status 404. Do not use a blanket
+homepage/SPA fallback for missing paths. URL queries must remain available to
+the browser. The site assumes hosting at the domain root.
 
-`components/Catalogue.tsx` contains the interactive grid/controls;
-`components/CatalogueBackLink.tsx` handles the stateful return link. Page templates,
-metadata, PDF previews and the local artwork manager keep their existing roles.
-Both query-reading components are enclosed by Suspense boundaries, as required
-for prerendering with the installed Next.js version. Native History API updates
-integrate with `useSearchParams` without fetching a new server-rendered page.
+PDFs and thumbnails are copied from `public/`; production builds never invoke
+Swift, PDFKit or a thumbnail renderer. macOS tools are needed only when locally
+importing/replacing PDFs or manually creating thumbnails. Public pages use
+local assets and system fonts. The native PDF pane varies by browser; the
+prominent original-PDF link remains available independently.
 
-Only the selected slice of cards is rendered. The initial prerendered fallback
-contains no artwork images, preventing an incorrect default page's thumbnails
-from loading before a direct query URL hydrates. Artwork link prefetching is
-disabled. Other pages' thumbnails/PDFs are not embedded; all catalogue text/data
-is still sent to the browser, as expected for this small local JSON catalogue.
-The paginated grid requires JavaScript. No server pagination, extra packages,
-backend routes or export configuration were added.
+The `postbuild` audit checks the actual output for private/development paths,
+symlinks, missing artwork routes/assets, stale artwork route directories,
+Romanian document language, and byte-for-byte copies of public assets. It
+reports total file size, PDF size and image size. Rerun it with
+`npm run check:export`. Keep private files out of `public/`: everything there is
+intended for publication. The manager, its backups, source files, credentials,
+Git metadata and node modules are not exported. `out/`, `.next/`, manager working
+files and `node_modules/` are ignored by Git.
 
-Run the pagination logic checks with:
+### Rebuild and preview
+
+After changing artworks through the manager, editing JSON/content, updating
+branding or replacing a public asset:
 
 ```bash
-npm run test:pagination
+npm run build
+npm run preview
 ```
 
-These cover catalogue sizes 0, 1, 24, 25, 96, 97 and 137 with all supported
-page sizes, invalid/duplicate parameters, shrinking totals and page-window
-boundaries. Browser verification uses temporary records and assets, preserving
-the working catalogue and its uncommitted artwork changes.
+Open http://localhost:3003. Refresh an artwork's direct URL, use pagination,
+visit a detail page and return to the catalogue, and open the original PDF.
+Editing source or using the manager does not update an existing export until
+another build succeeds. The manager does not build, commit or publish.
+Use HTTP preview rather than opening exported HTML via `file://`.
 
-Milestone verification passed with temporary **0, 1, 24, 25, 96, 97 and 137**
-record catalogues, including production builds and browser checks at each size.
-Checks covered all page-size options, first/previous/numbered/next/last controls,
-disabled boundaries, one-item last pages, size-reset behaviour, empty/single-page
-controls, URL normalization, direct URLs, refreshes, keyboard activation and
-Back/Forward navigation. Artwork visits and both browser Back and the explicit
-return link retained page and size. Restoring the smaller working catalogue
-also checks that a formerly valid later page clamps to its new last page.
-No horizontal overflow was found at 320, 375, 390, 768 or 1280px; representative
-mobile and desktop pagination layouts and focus outlines were visually inspected.
+For optional future iPhone testing on the same local Wi-Fi network:
 
-All temporary fixture records and images were removed, and the original
-10-record working JSON was restored byte-for-byte, including the user's existing
-uncommitted changes. Lint, TypeScript, data validation and production builds
-passed. The development server encountered an environment FSEvent watcher
-restriction; browser verification used `npm start` after production builds
-without changing bundlers or configuration. Static export remains Milestone 4.3.
+```bash
+npm run preview -- --lan
+```
 
-## Local artwork manager — Milestone 4.1
+Open `http://<Mac-local-network-IP>:3003` on the phone. This explicitly binds the
+preview to `0.0.0.0`; the default binds only to `127.0.0.1`. Only the generated
+website is exposed; the manager stays loopback-only. Stop LAN preview after
+testing. No router, firewall or network settings are changed by the script.
+
+The built-in Node preview supports directory indexes, query URLs, GET/HEAD,
+correct asset MIME types, single/suffix PDF byte ranges (206/416), custom 404
+responses, path containment and no directory listing. It is a local preview,
+not a production hosting service.
+
+### Future Vercel settings
+
+For an explicitly static deployment from this repository, use the following
+settings when deployment is authorized:
+
+| Setting | Recommended value |
+| --- | --- |
+| Framework preset | **Other** (deliberately serve the exported directory) |
+| Root directory | Repository root (`.`) |
+| Node.js version | **26.x** |
+| Install command | `npm ci` |
+| Build command | `npm run build` |
+| Output directory | `out` |
+| Environment variables | None required |
+
+Commit all source changes and required `public/` assets before deploying.
+Do not commit build output or local recovery files. No `vercel.json` is needed;
+the same output can be served on a VPS or another static host. Nothing has been
+connected, published or configured externally.
+
+These recommendations apply Vercel's documented build/output overrides and
+supported Node.js versions:
+- https://vercel.com/docs/builds/configure-a-build
+- https://vercel.com/docs/functions/runtimes/node-js/node-js-versions
+
+## Catalogue and pagination
+
+The catalogue reads `data/artworks.json` in file order. Reusable cards link to
+one static route template per artwork, with Romanian title/description metadata,
+PDF preview, original-PDF access and catalogue navigation. The homepage loads
+only thumbnails, never full PDFs. Missing optional thumbnails show a neutral
+Romanian placeholder.
+
+Lightweight client components isolate the paginated grid and stateful return
+link. Supported page sizes are **12, 24, 48 and 96**, with 12 by default.
+First/previous/numbered/next/last controls use a bounded page window; unnecessary
+navigation is hidden for a single page or empty catalogue, while the selector
+and total remain visible. Empty catalogues show `0 din 0 lucrări` and
+`Pagina 0 din 0`.
+
+State lives in URL queries, for example `/?page=2&pageSize=24`. Page-size changes
+reset to page 1. Page changes scroll/focus the catalogue, and browser Back/Forward
+restore URL state. Artwork links carry the same query to the detail page's
+**Înapoi la catalog** link. Direct artwork URLs without queries return to the
+default catalogue. Invalid/repeated parameters normalize without adding history;
+out-of-range pages clamp to the current last page after catalogue changes.
+
+Both `useSearchParams` components remain inside Suspense boundaries, compatible
+with static export. History API updates avoid server requirements. Only the
+selected slice is rendered, artwork prefetching is disabled, and the initial
+fallback includes no artwork images. The catalogue requires JavaScript; the
+small JSON catalogue's text/data is still supplied to the browser. There is no
+server pagination, database, authentication or public administration route.
+
+## Local artwork manager — Milestone 4.2
 
 From the project directory, run:
 
@@ -126,7 +188,7 @@ Romanian explanation and leave existing data intact.
    moved into the local recovery directory rather than permanently deleted.
 5. **Preview:** use the public site separately with `npm run dev` on port 3001.
    Refresh it after changes; restart dev if needed. For a production preview,
-   stop dev, run `npm run build`, then `npm start`. The manager does not rebuild,
+   run `npm run build`, then `npm run preview` on port 3003. The manager does not rebuild,
    publish, commit or push anything automatically.
 
 Titles and descriptions are required (maximum 200 and 10,000 characters).
@@ -185,19 +247,9 @@ PDFs/paths/JSON/IDs and rollback after rendering, validation and commit failures
 It requires the same macOS thumbnail prerequisites and does not change the live
 catalogue.
 
-For this milestone, browser checks also imported a temporary PDF, displayed its
-thumbnail, edited its text and deleted it through the confirmation dialog.
-A production build and browser check confirmed the imported fourth record
-appeared on the public homepage and generated its individual artwork page.
-Temporary live records/assets and their recovery copies were removed afterwards;
-the original catalogue was restored byte-for-byte. HTTP checks rejected missing
-or invalid tokens, cross-origin/cross-site requests, an untrusted Host, malformed
-JSON and foreign CORS preflight without modifying data. The listener was verified
-as loopback-only. Public layout, routes and dependencies are unchanged.
-
 ### PDF thumbnails on the homepage
 
-The three sample records now have PNG thumbnails generated from the first PDF
+Artwork records can have PNG thumbnails generated from the first PDF
 page. These are ordinary static images: the homepage does not render PDFs or
 require a PDF library. Original PDFs and detail-page links are unchanged.
 
@@ -249,68 +301,6 @@ appropriate web image before adding it. Logo rendering is unoptimized, so it
 does not require a runtime image service. The page heading and metadata retain
 the neutral Romanian catalogue name until public naming is decided.
 
-### Milestone 3.0 verification
-
-- ESLint, TypeScript, data validation, production build and Git whitespace checks
-  passed. The build prerendered the homepage, 404 and all three artwork routes.
-- The production server ran on port 3001 for browser and HTTP verification.
-- Catalogue and detail layouts were checked at 320, 375, 390, 768 and 1280px;
-  document width did not exceed the viewport at any tested size. Representative
-  desktop, tablet and mobile views were visually inspected.
-- Browser checks confirmed card navigation, direct access to all artwork pages,
-  an artwork refresh, the return link, custom 404 UI, empty branding slots,
-  keyboard card activation, visible focus and skip-to-content behaviour.
-- HTTP checks passed for all artwork pages, both unknown-artwork and unknown-page
-  404 responses, and all three PDF URLs. PDF responses had the correct content
-  type and exactly matched the existing local files. The homepage embeds no PDFs.
-- Calculated text contrast exceeds 4.5:1 for normal text, muted text, placeholders
-  and PDF button states.
-- The automated browser's native PDF pane remained blank and did not expose a
-  new tab after clicking the PDF link. The direct links and PDF responses are
-  intact, but native preview/new-tab viewing still needs a Safari/mobile check.
-  No PDF viewer library or workaround was introduced.
-
-The Romanian artwork data, PDFs, route slugs, metadata, dependencies, lockfile
-and Next.js configuration are unchanged in this milestone. No commit or push
-was made. Static export configuration remains a later milestone.
-
-## Local development
-
-Use the existing installation, or run `npm ci` to restore it from
-`package-lock.json`. Then:
-
-```bash
-npm run dev
-```
-
-Open http://localhost:3001. Stop the server with Ctrl+C. Data validation runs
-before the development server and before production builds.
-
-## Checks
-
-```bash
-npm run lint
-npm run typecheck
-npm run validate:data
-npm run build
-```
-
-Next.js 16.4.6, React 19.3.0, Tailwind CSS 4.3.3 and TypeScript 5.9.3
-are retained (Node 26.11.1 / npm 11.20.0). The lockfile is unchanged.
-Fonts use the local system font stack; no accounts or environment variables
-are needed.
-
-`npm run build` currently produces the normal Next.js build in `.next/`.
-`npm start` serves that build on port 3001, after stopping the dev server.
-Static export configuration and verification remain scheduled for Milestone 4.0.
-Routes already use `generateStaticParams()`, trailing slashes and
-`dynamicParams = false`. Cache Components and Partial Prefetching are disabled
-because the installed Next.js version does not support `dynamicParams` with
-Cache Components. Unknown artwork slugs have no generated route; `notFound()`
-also guards both the page and metadata functions.
-
-Never commit `.next/`, `out/` or `node_modules/`.
-
 ## Data and assets
 
 - `data/artworks.json`: central records, in display order.
@@ -341,55 +331,61 @@ or corrupt image files should be corrected before building.
 
 To add an artwork, add its PDF (and optional thumbnail), append a JSON record
 with a new ID/slug, validate and rebuild. No component or route changes are
-needed. Sample PDFs are fictional original geometric illustrations.
+needed.
 
-## Verification status
+## Verification
 
-The user verified the Milestone 1.0 production build, dev server and local
-browser access independently.
+```bash
+npm run lint
+npm run typecheck
+npm run validate:data
+npm run test:pagination
+npm run test:preview
+npm run build
+npm run check:export
+git diff --check
+```
 
-For Milestone 2.0:
+`test:pagination` covers totals 0, 1, 24, 25, 96, 97 and 137, all page sizes,
+invalid queries, clamping and bounded page numbers. `test:preview` uses disposable
+fixtures under the ignored manager directory and actual loopback HTTP requests
+to check static routes, MIME types, queries, HEAD, PDF ranges, 404s, method
+restrictions and path/symlink containment. `test:manager` additionally requires
+the documented macOS authoring prerequisites.
 
-- ESLint, TypeScript, data/asset validation and Git whitespace checks passed.
-- Isolated server-render checks exercised the real page/card components,
-  catalogue order, links, metadata, PDF fallback markup, missing thumbnails,
-  unknown-slug `notFound()` exceptions and custom 404 markup.
-- A temporary fourth JSON record, copied sample PDF and SVG thumbnail produced
-  a fourth card, `generateStaticParams()` entry, detail-page render and metadata
-  without component changes. Temporary records, assets and check harnesses were
-  removed; the original JSON and PDFs are unchanged.
-- Negative validation checks rejected duplicate IDs/slugs, missing titles,
-  invalid slugs, remote/traversal paths, missing assets, invalid/empty PDFs and
-  missing/empty thumbnail paths.
-- The production build was attempted once and blocked by socket permissions
-  (`EPERM`) in Turbopack's CSS worker. Dev startup was attempted once and also
-  blocked from binding port 3001. No workarounds were attempted.
+For browser verification, build and preview, then check catalogue/detail links,
+direct artwork URLs and refreshes, all page controls, page-size reset, browser
+Back/Forward and the explicit return link. Check desktop/mobile widths, keyboard
+focus, loaded thumbnails, PDF access and an unknown route's custom 404/status.
+Native PDF viewing should also be checked in Safari and on an actual iPhone.
 
-Isolated rendering does not verify Next.js prerender output, HTTP responses,
-client navigation, native PDF behaviour or responsive browser layout. Those
-checks remain pending locally for this milestone.
+Milestone 4.3 verification passed lint, TypeScript, data/PDF validation,
+pagination/preview/manager tests, Git whitespace checks and production export.
+A fresh `npm ci` installation and build succeeded in a disposable copy without
+the manager or Swift renderer. Exact-case local imports, tracked source assets,
+Linux native lockfile packages, and absence of public localhost/environment
+requirements were checked. No Linux runtime/container is available here, so an
+actual clean Linux execution remains unverified.
 
-## Local browser verification
+A temporary fifteenth artwork was created, edited, given a replacement PDF and
+deleted through the manager's transaction code, with a successful build after
+each stage. Generated PNG signatures, permanent IDs/slugs, changed HTML and
+removal of superseded assets/deleted pages were verified. The original catalogue
+was restored byte-for-byte; test assets/recovery copies were removed. Leftover,
+unreferenced pagination test images from the preceding milestone were also
+removed after a file-copy timeout. The final export contains **124 files,
+21,338,593 bytes (20.35 MiB)**, including **5,527,613 bytes of PDFs** and
+**14,745,169 bytes of images**. These sizes change with content/build output.
 
-1. Run the checks above, then `npm run dev`.
-2. Open http://localhost:3001 and confirm the three records remain in JSON order,
-   with placeholders and a PDF availability label.
-3. Tab to each card and press Enter. Confirm its title, full description and
-   PDF link on the matching page. Use Back to catalogue and browser Back/Forward.
-4. Open `/artworks/artwork-001/`, `/artworks/artwork-002/` and
-   `/artworks/artwork-003/` directly, and refresh each page. Check its tab title.
-5. Open every original PDF link. A native preview may vary in Safari/mobile;
-   the separate link must work regardless of preview support.
-6. Visit `/artworks/unknown-artwork/` and `/unknown-page/`; confirm the missing-page
-   UI and a 404 response in the browser's network inspector.
-7. Check 320, 375, 390, 768px and desktop widths for readable text, visible focus
-   outlines and no horizontal overflow. Check Safari/mobile PDF access.
-8. For production verification, stop dev, run `npm run build` then `npm start`,
-   and repeat direct URL/refresh/404 checks.
+Actual static-preview browser/HTTP checks covered all artwork routes, direct
+URLs, refresh, query normalization, all page-size/navigation controls, keyboard
+activation, Back/Forward, the detail return link, thumbnails, PDF bytes/ranges,
+custom 404s and inaccessible management/private paths. Desktop and mobile views
+retained the existing design with no observed horizontal overflow. Valid page
+navigation produced no browser console errors. The test browser's native PDF
+pane remained blank; PDF HTTP access passed, while native Safari/iPhone viewing
+still needs a device check. The manager regression test was updated to use the
+current catalogue's PDFs rather than removed original sample filenames.
 
-## Next milestones
-
-Review Milestone 4.2.1 before Milestone 4.3 production export.
-Static export and hosting configuration have not been changed in this milestone.
-Publishing requires explicit approval. Review each milestone before continuing;
+Stop after Milestone 4.3. Hosting, deployment and domains require a later task;
 no automatic commits or pushes.

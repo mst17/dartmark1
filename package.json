@@ -7,13 +7,17 @@
     "dev": "next dev --port 3001",
     "prebuild": "npm run validate:data",
     "build": "next build",
-    "start": "next start --port 3001",
+    "start": "npm run preview",
+    "preview": "node scripts/preview.mjs",
+    "postbuild": "node scripts/audit-export.mjs",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "validate:data": "node scripts/validate-artworks.mjs",
     "artworks:manage": "node tools/artwork-manager/server.mjs",
     "test:manager": "node --test tools/artwork-manager/store.test.mjs",
-    "test:pagination": "node --test scripts/test-pagination.mjs"
+    "test:pagination": "node --test scripts/test-pagination.mjs",
+    "test:preview": "node --test scripts/preview.test.mjs",
+    "check:export": "node scripts/audit-export.mjs"
   },
   "dependencies": {
     "next": "16.4.6",

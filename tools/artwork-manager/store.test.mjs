@@ -18,7 +18,7 @@ test('local artwork transactions and real PDF thumbnails', { timeout: 240000 }, 
   for(const folder of ['pdfs','images']) await fs.cp(resolve(projectRoot,'public',folder),resolve(root,'public',folder),{recursive:true});
   await fs.writeFile(dataPath,JSON.stringify(fixture,null,2)+'\n');
   const store=createStore({root,generateThumbnail:renderer.generate});
-  const sample=await fs.readFile(resolve(projectRoot,'public/pdfs/artwork-001.pdf'));
+  const sample=await fs.readFile(resolve(projectRoot,'public'+original[0].pdf));
   const pdf={name:'same-upload.pdf',base64:sample.toString('base64')};
   const files=async()=>JSON.stringify([await fs.readdir(resolve(root,'public/pdfs')),await fs.readdir(resolve(root,'public/images'))]);
   const snapshot=async()=>({json:await fs.readFile(dataPath,'utf8'),files:await files()});
@@ -38,7 +38,7 @@ test('local artwork transactions and real PDF thumbnails', { timeout: 240000 }, 
     const edited=await store.mutate({action:'edit',id:a.id,version:second.version,title:'Titlu nou',description:'Descriere nouă'});
     const edit=edited.artworks.find(x=>x.id===a.id);assert.equal(edit.slug,a.slug);assert.equal(edit.pdf,a.pdf);assert.equal(edit.thumbnail,a.thumbnail);
     await unchanged(()=>store.mutate({action:'edit',id:a.id,version:first.version,title:'Stale',description:'Stale'}));
-    const replacement=await store.mutate({action:'edit',id:a.id,version:edited.version,title:'Înlocuit',description:'PDF înlocuit',pdf:{...pdf,base64:(await fs.readFile(resolve(projectRoot,'public/pdfs/artwork-002.pdf'))).toString('base64')}});
+    const replacement=await store.mutate({action:'edit',id:a.id,version:edited.version,title:'Înlocuit',description:'PDF înlocuit',pdf:{...pdf,base64:(await fs.readFile(resolve(projectRoot,'public'+original[1].pdf))).toString('base64')}});
     const replaced=replacement.artworks.find(x=>x.id===a.id);assert.equal(replaced.slug,a.slug);assert.notEqual(replaced.pdf,a.pdf);
     await assert.rejects(()=>fs.access(resolve(root,'public'+a.pdf)));
     await unchanged(()=>store.mutate({action:'delete',id:a.id,version:replacement.version}));
