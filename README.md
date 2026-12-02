@@ -15,6 +15,70 @@ neutral placeholder. Supplied thumbnails are served locally with unoptimized
 Next.js Image, without an image optimization server. No custom Client Components,
 external requests, databases or extra packages are used.
 
+## Catalogue pagination — Milestone 4.2.1
+
+The public catalogue uses client-side pagination with **12, 24, 48 or 96**
+artworks per page (12 by default). The selector, visible range and total count
+remain available for a single page or an empty catalogue. First, previous,
+numbered, next and last controls appear only when there is more than one page.
+Numbered controls use a bounded window with ellipses for longer catalogues.
+
+Pagination is stored in URL parameters, for example `/?page=2&pageSize=24`.
+Changing page size starts at page 1. Page changes move focus and scroll to the
+catalogue's main content; browser Back/Forward also follow URL state. Artwork
+links carry the two parameters, and the detail page's **Înapoi la catalog** link
+returns to that page and size. Direct artwork URLs without these parameters
+return to the default catalogue. No session storage or global preference is used.
+
+Invalid, repeated, negative or unsupported parameters are normalized without
+adding history entries. Out-of-range pages clamp to the current last page after
+a catalogue change. Empty catalogues show `0 din 0 lucrări`, `Pagina 0 din 0`
+and the page-size selector, with no navigation buttons.
+
+`components/Catalogue.tsx` contains the interactive grid/controls;
+`components/CatalogueBackLink.tsx` handles the stateful return link. Page templates,
+metadata, PDF previews and the local artwork manager keep their existing roles.
+Both query-reading components are enclosed by Suspense boundaries, as required
+for prerendering with the installed Next.js version. Native History API updates
+integrate with `useSearchParams` without fetching a new server-rendered page.
+
+Only the selected slice of cards is rendered. The initial prerendered fallback
+contains no artwork images, preventing an incorrect default page's thumbnails
+from loading before a direct query URL hydrates. Artwork link prefetching is
+disabled. Other pages' thumbnails/PDFs are not embedded; all catalogue text/data
+is still sent to the browser, as expected for this small local JSON catalogue.
+The paginated grid requires JavaScript. No server pagination, extra packages,
+backend routes or export configuration were added.
+
+Run the pagination logic checks with:
+
+```bash
+npm run test:pagination
+```
+
+These cover catalogue sizes 0, 1, 24, 25, 96, 97 and 137 with all supported
+page sizes, invalid/duplicate parameters, shrinking totals and page-window
+boundaries. Browser verification uses temporary records and assets, preserving
+the working catalogue and its uncommitted artwork changes.
+
+Milestone verification passed with temporary **0, 1, 24, 25, 96, 97 and 137**
+record catalogues, including production builds and browser checks at each size.
+Checks covered all page-size options, first/previous/numbered/next/last controls,
+disabled boundaries, one-item last pages, size-reset behaviour, empty/single-page
+controls, URL normalization, direct URLs, refreshes, keyboard activation and
+Back/Forward navigation. Artwork visits and both browser Back and the explicit
+return link retained page and size. Restoring the smaller working catalogue
+also checks that a formerly valid later page clamps to its new last page.
+No horizontal overflow was found at 320, 375, 390, 768 or 1280px; representative
+mobile and desktop pagination layouts and focus outlines were visually inspected.
+
+All temporary fixture records and images were removed, and the original
+10-record working JSON was restored byte-for-byte, including the user's existing
+uncommitted changes. Lint, TypeScript, data validation and production builds
+passed. The development server encountered an environment FSEvent watcher
+restriction; browser verification used `npm start` after production builds
+without changing bundlers or configuration. Static export remains Milestone 4.3.
+
 ## Local artwork manager — Milestone 4.1
 
 From the project directory, run:
@@ -325,8 +389,7 @@ checks remain pending locally for this milestone.
 
 ## Next milestones
 
-Review Milestone 3.0 before further changes.
-
-4.0: full artwork management documentation, static export and VPS/Nginx instructions.
+Review Milestone 4.2.1 before Milestone 4.3 production export.
+Static export and hosting configuration have not been changed in this milestone.
 Publishing requires explicit approval. Review each milestone before continuing;
 no automatic commits or pushes.

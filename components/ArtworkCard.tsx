@@ -2,11 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Artwork } from "@/lib/artworks";
 
-export default function ArtworkCard({ artwork }: { artwork: Artwork }) {
+export default function ArtworkCard({ artwork, catalogueQuery = "" }: { artwork: Artwork; catalogueQuery?: string }) {
   return (
     <article>
       <Link
-        href={`/artworks/${artwork.slug}/`}
+        href={`/artworks/${artwork.slug}/${catalogueQuery}`}
+        prefetch={false}
         className="artwork-card"
         aria-label={`Vezi lucrarea: ${artwork.title}`}
       >

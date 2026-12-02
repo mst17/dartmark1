@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Suspense } from "react";
+import CatalogueBackLink from "@/components/CatalogueBackLink";
 import { notFound } from "next/navigation";
 import { getArtworkBySlug, getArtworks } from "@/lib/artworks";
 
@@ -32,7 +33,9 @@ export default async function ArtworkPage({ params }: ArtworkPageProps) {
   return (
     <main id="main-content" className="page-shell artwork-page" tabIndex={-1}>
       <nav className="catalogue-navigation" aria-label="Navigare în catalog">
-        <Link href="/">← Înapoi la catalog</Link>
+        <Suspense fallback={<span aria-busy="true">← Înapoi la catalog</span>}>
+          <CatalogueBackLink total={getArtworks().length} />
+        </Suspense>
       </nav>
       <div className="artwork-layout">
         <div className="artwork-information">

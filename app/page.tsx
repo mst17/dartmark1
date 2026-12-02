@@ -1,4 +1,5 @@
-import ArtworkCard from "@/components/ArtworkCard";
+import { Suspense } from "react";
+import Catalogue from "@/components/Catalogue";
 import { getArtworks } from "@/lib/artworks";
 
 export default function Home() {
@@ -9,13 +10,9 @@ export default function Home() {
         <h1>Catalog de artă</h1>
         <p>Lucrări fictive de exemplu: {artworks.length}</p>
       </header>
-      <ul className="artwork-list" aria-label="Lucrări de artă">
-        {artworks.map((artwork) => (
-          <li key={artwork.id}>
-            <ArtworkCard artwork={artwork} />
-          </li>
-        ))}
-      </ul>
+      <Suspense fallback={<p role="status">Se încarcă lucrările…</p>}>
+        <Catalogue artworks={artworks} />
+      </Suspense>
     </main>
   );
 }

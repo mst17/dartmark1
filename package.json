@@ -12,7 +12,8 @@
     "typecheck": "next typegen && tsc --noEmit",
     "validate:data": "node scripts/validate-artworks.mjs",
     "artworks:manage": "node tools/artwork-manager/server.mjs",
-    "test:manager": "node --test tools/artwork-manager/store.test.mjs"
+    "test:manager": "node --test tools/artwork-manager/store.test.mjs",
+    "test:pagination": "node --test scripts/test-pagination.mjs"
   },
   "dependencies": {
     "next": "16.4.6",
