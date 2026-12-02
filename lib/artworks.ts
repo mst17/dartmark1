@@ -14,3 +14,7 @@ const artworks: readonly Artwork[] = artworkData;
 export function getArtworks(): readonly Artwork[] {
   return artworks;
 }
+
+export function getArtworkBySlug(slug: string): Artwork | undefined {
+  return artworks.find((artwork) => artwork.slug === slug);
+}

@@ -1,3 +1,4 @@
+import ArtworkCard from "@/components/ArtworkCard";
 import { getArtworks } from "@/lib/artworks";
 
 export default function Home() {
@@ -11,12 +12,7 @@ export default function Home() {
       <ul className="artwork-list" aria-label="Artworks">
         {artworks.map((artwork) => (
           <li key={artwork.id}>
-            <article aria-labelledby={artwork.slug}>
-              <p className="sample-label">Fictional sample · {artwork.id}</p>
-              <h2 id={artwork.slug}>{artwork.title}</h2>
-              <p>{artwork.description}</p>
-              <a href={artwork.pdf}>Open sample PDF — {artwork.title}</a>
-            </article>
+            <ArtworkCard artwork={artwork} />
           </li>
         ))}
       </ul>
