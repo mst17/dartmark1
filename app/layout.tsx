@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Artwork Catalogue",
-  description: "A simple catalogue of artworks and their PDF documents.",
+  title: "Catalog de artă",
+  description: "Un catalog de lucrări de artă și documentele PDF asociate.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="ro">
       <body>{children}</body>
     </html>
   );

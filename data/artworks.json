@@ -2,22 +2,22 @@
   {
     "id": "artwork-001",
     "slug": "artwork-001",
-    "title": "Quiet Horizon",
-    "description": "A fictional study of horizontal bands in warm earth tones. Created solely as sample content for this catalogue; it does not represent an existing artwork or artist.",
+    "title": "Orizont liniștit",
+    "description": "Un studiu fictiv al benzilor orizontale în tonuri calde de pământ. Creat exclusiv ca exemplu pentru acest catalog; nu reprezintă o lucrare sau un artist real.",
     "pdf": "/pdfs/artwork-001.pdf"
   },
   {
     "id": "artwork-002",
     "slug": "artwork-002",
-    "title": "Blue Intervals",
-    "description": "A fictional geometric composition exploring the spacing between blue rectangles. Created solely as sample content for this catalogue; it does not represent an existing artwork or artist.",
+    "title": "Intervale albastre",
+    "description": "O compoziție geometrică fictivă care explorează distanțele dintre dreptunghiuri albastre. Creată exclusiv ca exemplu pentru acest catalog; nu reprezintă o lucrare sau un artist real.",
     "pdf": "/pdfs/artwork-002.pdf"
   },
   {
     "id": "artwork-003",
     "slug": "artwork-003",
-    "title": "Paper Garden",
-    "description": "A fictional arrangement of green and ochre shapes inspired by a small garden. Created solely as sample content for this catalogue; it does not represent an existing artwork or artist.",
+    "title": "Grădină de hârtie",
+    "description": "Un aranjament fictiv de forme verzi și ocru, inspirat de o mică grădină. Creat exclusiv ca exemplu pentru acest catalog; nu reprezintă o lucrare sau un artist real.",
     "pdf": "/pdfs/artwork-003.pdf"
   }
 ]

@@ -3,9 +3,9 @@ import Link from "next/link";
 export default function NotFound() {
   return (
     <main>
-      <h1>Page not found</h1>
-      <p>The requested page or artwork could not be found.</p>
-      <Link href="/">Back to catalogue</Link>
+      <h1>Pagina nu a fost găsită</h1>
+      <p>Pagina sau lucrarea solicitată nu a fost găsită.</p>
+      <Link href="/">Înapoi la catalog</Link>
     </main>
   );
 }

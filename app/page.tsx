@@ -6,10 +6,10 @@ export default function Home() {
   return (
     <main>
       <header>
-        <h1>Artwork Catalogue</h1>
-        <p>{artworks.length} fictional sample artworks</p>
+        <h1>Catalog de artă</h1>
+        <p>Lucrări fictive de exemplu: {artworks.length}</p>
       </header>
-      <ul className="artwork-list" aria-label="Artworks">
+      <ul className="artwork-list" aria-label="Lucrări de artă">
         {artworks.map((artwork) => (
           <li key={artwork.id}>
             <ArtworkCard artwork={artwork} />

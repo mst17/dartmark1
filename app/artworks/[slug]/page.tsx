@@ -19,7 +19,7 @@ export async function generateMetadata({
   if (!artwork) notFound();
 
   return {
-    title: `${artwork.title} | Artwork Catalogue`,
+    title: `${artwork.title} | Catalog de artă`,
     description: artwork.description,
   };
 }
@@ -31,15 +31,15 @@ export default async function ArtworkPage({ params }: ArtworkPageProps) {
 
   return (
     <main>
-      <nav aria-label="Catalogue navigation">
-        <Link href="/">← Back to catalogue</Link>
+      <nav aria-label="Navigare în catalog">
+        <Link href="/">← Înapoi la catalog</Link>
       </nav>
       <header className="artwork-header">
         <h1>{artwork.title}</h1>
         <p>{artwork.description}</p>
       </header>
       <section aria-labelledby="document-heading">
-        <h2 id="document-heading">PDF document</h2>
+        <h2 id="document-heading">Document PDF</h2>
         <p>
           <a
             className="pdf-link"
@@ -47,23 +47,24 @@ export default async function ArtworkPage({ params }: ArtworkPageProps) {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Open original PDF (new tab)
+            Deschide documentul PDF original (filă nouă)
           </a>
         </p>
         <p className="preview-help">
-          If the preview is unavailable or difficult to use, open the original
-          PDF above. Preview support varies between browsers and devices.
+          Dacă previzualizarea nu este disponibilă sau este dificil de utilizat,
+          deschide documentul PDF original folosind linkul de mai sus. Afișarea
+          previzualizării poate varia în funcție de browser și dispozitiv.
         </p>
         <object
           className="pdf-preview"
           data={artwork.pdf}
           type="application/pdf"
-          aria-label={`PDF preview: ${artwork.title}`}
+          aria-label={`Previzualizare PDF: ${artwork.title}`}
         >
           <p>
-            This browser cannot display the preview.{" "}
+            Acest browser nu poate afișa previzualizarea.{" "}
             <a href={artwork.pdf} target="_blank" rel="noopener noreferrer">
-              Open the original PDF (new tab)
+              Deschide documentul PDF original (filă nouă)
             </a>
             .
           </p>
