@@ -15,6 +15,27 @@ neutral placeholder. Supplied thumbnails are served locally with unoptimized
 Next.js Image, without an image optimization server. No custom Client Components,
 external requests, databases or extra packages are used.
 
+### PDF thumbnails on the homepage
+
+The three sample records now have PNG thumbnails generated from the first PDF
+page. These are ordinary static images: the homepage does not render PDFs or
+require a PDF library. Original PDFs and detail-page links are unchanged.
+
+For a new PDF, generate its preview offline on macOS using the system PDFKit
+framework and Swift command-line tools:
+
+```bash
+swift scripts/generate-pdf-thumbnail.swift public/pdfs/new-artwork.pdf public/images/new-artwork.png
+```
+
+Set `"thumbnail": "/images/new-artwork.png"` in that record in
+`data/artworks.json`, then validate and rebuild. Run the command again when the
+source PDF changes. On other platforms, export page one to PNG using an available
+PDF application and use the same JSON field. The generator is a manual authoring
+utility, not a build, hosting or runtime dependency. It preserves the full first
+page and does not modify the source PDF. Without `thumbnail`, the card deliberately
+shows “Imagine indisponibilă”.
+
 ## Milestone 3.0 visual design
 
 The rendered [reference catalogue](https://dependentdearta.artmark.ro/ro/categories/arta-decorativa)

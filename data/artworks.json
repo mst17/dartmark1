@@ -4,20 +4,23 @@
     "slug": "artwork-001",
     "title": "Orizont liniștit",
     "description": "Un studiu fictiv al benzilor orizontale în tonuri calde de pământ. Creat exclusiv ca exemplu pentru acest catalog; nu reprezintă o lucrare sau un artist real.",
-    "pdf": "/pdfs/artwork-001.pdf"
+    "pdf": "/pdfs/artwork-001.pdf",
+    "thumbnail": "/images/artwork-001.png"
   },
   {
     "id": "artwork-002",
     "slug": "artwork-002",
     "title": "Intervale albastre",
     "description": "O compoziție geometrică fictivă care explorează distanțele dintre dreptunghiuri albastre. Creată exclusiv ca exemplu pentru acest catalog; nu reprezintă o lucrare sau un artist real.",
-    "pdf": "/pdfs/artwork-002.pdf"
+    "pdf": "/pdfs/artwork-002.pdf",
+    "thumbnail": "/images/artwork-002.png"
   },
   {
     "id": "artwork-003",
     "slug": "artwork-003",
     "title": "Grădină de hârtie",
     "description": "Un aranjament fictiv de forme verzi și ocru, inspirat de o mică grădină. Creat exclusiv ca exemplu pentru acest catalog; nu reprezintă o lucrare sau un artist real.",
-    "pdf": "/pdfs/artwork-003.pdf"
+    "pdf": "/pdfs/artwork-003.pdf",
+    "thumbnail": "/images/artwork-003.png"
   }
 ]
