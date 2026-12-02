@@ -1,36 +1,72 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DartMark
 
-## Getting Started
+Internal project name. The public placeholder is **Artwork Catalogue**.
+This repository is independent of Outwhere.
 
-First, run the development server:
+## Milestone 1.0
+
+A minimal Server Component homepage reads three fictional sample records from
+`data/artworks.json` through the typed module `lib/artworks.ts`. Each record has
+a valid local PDF under `public/pdfs/`. The optional `thumbnail` field may be
+omitted; previews and individual artwork pages will follow in Milestone 2.0.
+
+## Local development
+
+Use the existing installation, or run `npm ci` to restore it from
+`package-lock.json`. Then:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3001. Stop the server with Ctrl+C.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Checks
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npm run typecheck
+npm run build
+```
 
-## Learn More
+Next.js 16.4.6, React 19.3.0, Tailwind CSS 4.3.3 and TypeScript 5.9.3
+were verified for the foundation milestone (Node 26.11.1 / npm 11.20.0).
+No additional packages, environment variables, accounts or external services
+are needed. Fonts use the local system font stack.
 
-To learn more about Next.js, take a look at the following resources:
+`npm run build` currently produces the normal Next.js build in `.next/`.
+`npm start` serves that build on port 3001, after stopping the dev server.
+Static export configuration and verification are scheduled for Milestone 4.0;
+the foundation uses only local data and assets to stay compatible with that goal.
+Never commit `.next/`, `out/` or `node_modules/`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Foundation verification
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+ESLint, TypeScript, data integrity and native PDF parsing/rendering checks passed.
+In the restricted agent environment, both `npm run build` (Turbopack CSS worker)
+and `npm run dev` were blocked by socket binding permissions (`EPERM`).
+Build success, HTTP/PDF links and browser layout still require local verification
+using the commands above. No dependency or bundler changes were made to bypass
+that environment limitation.
 
-## Deploy on Vercel
+## Source layout
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `app/`: homepage, document layout and basic styles.
+- `data/artworks.json`: central artwork records; IDs and slugs must be unique.
+- `lib/artworks.ts`: artwork type and simple data access.
+- `public/pdfs/`: original PDF documents, served at `/pdfs/<filename>.pdf`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+No full PDF is embedded on the homepage. Sample PDFs contain original geometric
+illustrations and are labelled fictional. Their slugs are reserved for later
+individual pages; those routes are not implemented yet.
+
+## Next milestones
+
+2.0: reusable artwork cards, individual static artwork routes, PDF previews and
+fallbacks, navigation and missing-artwork handling.
+
+3.0: reviewed visual design and responsive browser checks.
+
+4.0: artwork management documentation, static export and VPS/Nginx instructions.
+Publishing requires explicit approval. Review each milestone before continuing;
+commits and pushes are performed manually through GitHub Desktop.
