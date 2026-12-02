@@ -4,6 +4,11 @@ import AppKit
 import Foundation
 import PDFKit
 
+if CommandLine.arguments.count == 2 && CommandLine.arguments[1] == "--check" {
+    print("PDFKit and AppKit are available.")
+    exit(0)
+}
+
 guard CommandLine.arguments.count == 3 else {
     fputs("Usage: swift scripts/generate-pdf-thumbnail.swift input.pdf output.png\n", stderr)
     exit(1)

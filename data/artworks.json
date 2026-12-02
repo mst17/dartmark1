@@ -16,11 +16,11 @@
     "thumbnail": "/images/artwork-002.png"
   },
   {
-    "id": "artwork-003",
-    "slug": "artwork-003",
-    "title": "Grădină de hârtie",
-    "description": "Un aranjament fictiv de forme verzi și ocru, inspirat de o mică grădină. Creat exclusiv ca exemplu pentru acest catalog; nu reprezintă o lucrare sau un artist real.",
-    "pdf": "/pdfs/artwork-003.pdf",
-    "thumbnail": "/images/artwork-003.png"
+    "id": "artwork-c3bd27b8-ee0b-47e1-a134-32fd454cc796",
+    "slug": "l1-c3bd27b8-ee0b-47e1-a134-32fd454cc796",
+    "title": "L1",
+    "description": "O abordare contemporana asupra... a ceva.... e si Isus acolo?",
+    "pdf": "/pdfs/artwork-c3bd27b8-ee0b-47e1-a134-32fd454cc796.pdf",
+    "thumbnail": "/images/artwork-c3bd27b8-ee0b-47e1-a134-32fd454cc796.png"
   }
 ]

@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local artwork manager staging, backups and Swift cache
+/.artwork-manager/
+/data/.artworks-manager-*

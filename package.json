@@ -10,7 +10,9 @@
     "start": "next start --port 3001",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
-    "validate:data": "node scripts/validate-artworks.mjs"
+    "validate:data": "node scripts/validate-artworks.mjs",
+    "artworks:manage": "node tools/artwork-manager/server.mjs",
+    "test:manager": "node --test tools/artwork-manager/store.test.mjs"
   },
   "dependencies": {
     "next": "16.4.6",

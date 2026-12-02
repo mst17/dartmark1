@@ -15,6 +15,122 @@ neutral placeholder. Supplied thumbnails are served locally with unoptimized
 Next.js Image, without an image optimization server. No custom Client Components,
 external requests, databases or extra packages are used.
 
+## Local artwork manager — Milestone 4.1
+
+From the project directory, run:
+
+```bash
+npm run artworks:manage
+```
+
+Open **http://127.0.0.1:3002** (or http://localhost:3002) in Safari or another
+browser. Stop it with Ctrl+C in that terminal. It is an independent Node.js
+utility under `tools/artwork-manager/`, not a Next.js route. Its interface,
+server, working files and recovery copies are not public assets and are not
+included in the site's static output. Do not run this utility on a public server.
+No additional npm dependencies are required.
+
+### Requirements
+
+The manager uses the same Node installation as the project. PDF imports and
+replacements additionally require **macOS, PDFKit/AppKit and Apple's Swift
+command-line tools**. The manager checks `/usr/bin/xcrun --find swift` and runs
+the existing Swift renderer in prerequisite-check mode at startup. The status
+appears above the form; the first compilation may take up to two minutes.
+The local Swift module cache is retained to make later runs faster.
+
+If the tools are missing, install Apple's Command Line Tools yourself with
+`xcode-select --install`, complete the Apple installation, and restart the
+manager. SDK/compiler problems are logged in the terminal; use a compatible
+Apple toolchain. The manager never installs software. If rendering is unavailable,
+text edits and deletions still work; imports/replacements are rejected with a
+Romanian explanation and leave existing data intact.
+
+### Using the interface
+
+1. **Add:** enter a title and description, choose a PDF from any folder on your
+   computer, then select **Salvează lucrarea**. The utility copies the PDF into
+   `public/pdfs/`, renders its first page into `public/images/` and adds the JSON
+   record. No manual filename, slug, ID or thumbnail entry is needed.
+2. **Edit:** select **Editează** on an existing record. Change its text and save.
+   Leave the PDF field empty to keep the current document. IDs, permanent slugs
+   and catalogue order are preserved.
+3. **Replace:** while editing, choose another PDF. Its thumbnail is regenerated
+   automatically; the artwork URL remains unchanged.
+4. **Delete:** select **Șterge** and explicitly accept the confirmation. Assets
+   still referenced by another record are retained. Other obsolete assets are
+   moved into the local recovery directory rather than permanently deleted.
+5. **Preview:** use the public site separately with `npm run dev` on port 3001.
+   Refresh it after changes; restart dev if needed. For a production preview,
+   stop dev, run `npm run build`, then `npm start`. The manager does not rebuild,
+   publish, commit or push anything automatically.
+
+Titles and descriptions are required (maximum 200 and 10,000 characters).
+Uploads are limited to **20 MiB per PDF**. Input filenames are never used as
+destination paths: generated UUID filenames avoid overwriting existing files,
+even when two selected documents have the same name. PDF signatures and actual
+PDFKit readability/page rendering are checked; corrupted, empty or unreadable
+documents are rejected. The complete catalogue uses the shared existing validator.
+
+### Save safety and local recovery
+
+Changes are serialized and protected by a filesystem lock. A catalogue version
+check rejects stale forms instead of silently overwriting another tab's changes.
+New assets are staged outside `public/`; proposed records are validated before
+installation. New files are copied exclusively, and the JSON is replaced with
+an atomic rename only after validation. Caught thumbnail, validation or commit
+failures roll back the new files and preserve the original catalogue.
+
+Ignored working files live under `.artwork-manager/`. Each successful operation
+keeps its previous JSON in `.artwork-manager/recovery/<operation-id>/`; assets
+removed by replacement/deletion are retained there with their original relative
+`pdfs/` or `images/` path. These recovery copies accumulate locally and are not
+part of Git or deployment. Review them before removing any that you no longer
+need. Restoration is a manual recovery procedure: inspect the snapshot and
+restore the affected assets/records, then validate. Do not overwrite newer edits
+with an entire older catalogue without reviewing the differences.
+
+An abrupt process kill or power loss can leave a stale lock, staging directory
+or unreferenced new files. The catalogue itself is replaced atomically. If the
+lock warning persists, stop all manager processes before removing only
+`data/.artworks-manager-lock` and relaunching. Inspect abandoned transaction or
+unreferenced files against the current JSON before cleaning them up. Avoid
+manually editing JSON while a save is in progress; the manager detects edits
+before committing, but it cannot coordinate with unrelated external editors.
+
+The server binds exclusively to `127.0.0.1:3002`. Host checks, exact-origin
+checks, an in-memory request token, JSON-only mutation requests and restrictive
+browser headers protect modification endpoints. No permissive CORS is enabled.
+The token is a local cross-origin protection, not an account/authentication
+system. Requests can only read assets referenced by the validated catalogue.
+
+### Verification
+
+```bash
+npm run test:manager
+npm run lint
+npm run typecheck
+npm run validate:data
+npm run build
+```
+
+`test:manager` uses disposable fixtures inside the ignored manager directory and
+real PDFKit rendering. It checks creation, text edits, replacement, deletion,
+stable URLs, duplicate upload names, shared assets, stale versions, invalid
+PDFs/paths/JSON/IDs and rollback after rendering, validation and commit failures.
+It requires the same macOS thumbnail prerequisites and does not change the live
+catalogue.
+
+For this milestone, browser checks also imported a temporary PDF, displayed its
+thumbnail, edited its text and deleted it through the confirmation dialog.
+A production build and browser check confirmed the imported fourth record
+appeared on the public homepage and generated its individual artwork page.
+Temporary live records/assets and their recovery copies were removed afterwards;
+the original catalogue was restored byte-for-byte. HTTP checks rejected missing
+or invalid tokens, cross-origin/cross-site requests, an untrusted Host, malformed
+JSON and foreign CORS preflight without modifying data. The listener was verified
+as loopback-only. Public layout, routes and dependencies are unchanged.
+
 ### PDF thumbnails on the homepage
 
 The three sample records now have PNG thumbnails generated from the first PDF
