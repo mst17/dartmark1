@@ -1,9 +1,9 @@
 # DartMark
 
-Internal project name. The public placeholder is **Artwork Catalogue**.
+Internal project name. The public placeholder is **Catalog de artă**.
 This repository is independent of Outwhere.
 
-## Milestone 2.0
+## Current functionality
 
 The catalogue reads `data/artworks.json` in file order. Each reusable artwork
 card links to `/artworks/<slug>/`. One route template generates all artwork
@@ -14,6 +14,64 @@ The homepage never embeds or loads full PDFs. An omitted thumbnail shows a
 neutral placeholder. Supplied thumbnails are served locally with unoptimized
 Next.js Image, without an image optimization server. No custom Client Components,
 external requests, databases or extra packages are used.
+
+## Milestone 3.0 visual design
+
+The rendered [reference catalogue](https://dependentdearta.artmark.ro/ro/categories/arta-decorativa)
+and its [Veșmânt detail page](https://dependentdearta.artmark.ro/ro/lot/vesmant-ro-133540)
+were inspected before implementation. The design adapts their white background,
+charcoal typography, thin dividers, generous spacing, three-column catalogue and
+wide-preview/narrow-information detail layout. No reference branding, imagery,
+commercial controls or source assets were copied.
+
+Typography uses the locally installed Avenir Next/Avenir family, with Segoe UI
+and Arial fallbacks. No fonts are downloaded or bundled. Font appearance can
+vary by platform. Cards use square, uncropped image areas; missing thumbnails
+retain the Romanian placeholder with a small decorative image outline.
+
+The catalogue displays three columns above 959px, two at 640–959px and one below
+640px. Detail information sits beside the native PDF preview on desktop and
+above it on tablet/mobile, keeping the direct PDF link early in keyboard and
+reading order. The shared header and 404 page use the same spacing and typography.
+A keyboard-visible skip link targets the main content on every page.
+
+### Future branding
+
+Edit `lib/site-branding.ts` to populate `title`, `logoSrc` and `logoAlt`.
+All three are intentionally empty. The shared `components/Header.tsx` reserves
+space for the logo and title without displaying a provisional mark or creating
+an empty focusable link. Once configured, the branding links back to the catalogue.
+
+Place a web-compatible logo asset in `public/` and use its local URL as `logoSrc`,
+for example `/images/logo.svg`. Use SVG, PNG or WebP; convert a supplied PDF to an
+appropriate web image before adding it. Logo rendering is unoptimized, so it
+does not require a runtime image service. The page heading and metadata retain
+the neutral Romanian catalogue name until public naming is decided.
+
+### Milestone 3.0 verification
+
+- ESLint, TypeScript, data validation, production build and Git whitespace checks
+  passed. The build prerendered the homepage, 404 and all three artwork routes.
+- The production server ran on port 3001 for browser and HTTP verification.
+- Catalogue and detail layouts were checked at 320, 375, 390, 768 and 1280px;
+  document width did not exceed the viewport at any tested size. Representative
+  desktop, tablet and mobile views were visually inspected.
+- Browser checks confirmed card navigation, direct access to all artwork pages,
+  an artwork refresh, the return link, custom 404 UI, empty branding slots,
+  keyboard card activation, visible focus and skip-to-content behaviour.
+- HTTP checks passed for all artwork pages, both unknown-artwork and unknown-page
+  404 responses, and all three PDF URLs. PDF responses had the correct content
+  type and exactly matched the existing local files. The homepage embeds no PDFs.
+- Calculated text contrast exceeds 4.5:1 for normal text, muted text, placeholders
+  and PDF button states.
+- The automated browser's native PDF pane remained blank and did not expose a
+  new tab after clicking the PDF link. The direct links and PDF responses are
+  intact, but native preview/new-tab viewing still needs a Safari/mobile check.
+  No PDF viewer library or workaround was introduced.
+
+The Romanian artwork data, PDFs, route slugs, metadata, dependencies, lockfile
+and Next.js configuration are unchanged in this milestone. No commit or push
+was made. Static export configuration remains a later milestone.
 
 ## Local development
 
@@ -130,7 +188,7 @@ checks remain pending locally for this milestone.
 
 ## Next milestones
 
-3.0: visual design and responsive refinement after review and website inspiration.
+Review Milestone 3.0 before further changes.
 
 4.0: full artwork management documentation, static export and VPS/Nginx instructions.
 Publishing requires explicit approval. Review each milestone before continuing;

@@ -4,8 +4,8 @@ import { getArtworks } from "@/lib/artworks";
 export default function Home() {
   const artworks = getArtworks();
   return (
-    <main>
-      <header>
+    <main id="main-content" className="page-shell catalogue-page" tabIndex={-1}>
+      <header className="catalogue-heading">
         <h1>Catalog de artă</h1>
         <p>Lucrări fictive de exemplu: {artworks.length}</p>
       </header>
