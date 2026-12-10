@@ -36,13 +36,13 @@
     "available": true
   },
   {
-    "id": "artwork-6ef6f1a4-7fd5-4601-80c9-74c6aed1a96d",
-    "slug": "l5-6ef6f1a4-7fd5-4601-80c9-74c6aed1a96d",
-    "title": "5. Autoportret cu cățel",
-    "description": "ulei pe pânză, 1 X 1,70 m",
-    "pdf": "/pdfs/artwork-6ef6f1a4-7fd5-4601-80c9-74c6aed1a96d.pdf",
-    "thumbnail": "/images/artwork-6ef6f1a4-7fd5-4601-80c9-74c6aed1a96d.png",
-    "available": true
+    "id": "artwork-bea1aa17-2135-49ed-8409-59989f57c854",
+    "slug": "16-frumusetea-bea1aa17-2135-49ed-8409-59989f57c854",
+    "title": "5. Frumusețea I",
+    "description": ".",
+    "available": false,
+    "pdf": "/pdfs/artwork-dd12b605-8c30-492f-bc74-395855cdee9a.pdf",
+    "thumbnail": "/images/artwork-dd12b605-8c30-492f-bc74-395855cdee9a.png"
   },
   {
     "id": "artwork-0430ab3d-e036-45f0-b7ba-0b9c2763abac",
@@ -72,13 +72,13 @@
     "available": true
   },
   {
-    "id": "artwork-13974ca4-a219-437c-8024-9a0eca4ebe65",
-    "slug": "l9-13974ca4-a219-437c-8024-9a0eca4ebe65",
-    "title": "9. România mea perfectă",
-    "description": "ulei pe pânză, 1 X 1 m",
-    "pdf": "/pdfs/artwork-13974ca4-a219-437c-8024-9a0eca4ebe65.pdf",
-    "thumbnail": "/images/artwork-13974ca4-a219-437c-8024-9a0eca4ebe65.png",
-    "available": true
+    "id": "artwork-8e90a052-c8ef-46d2-9f37-9c1090ef71ed",
+    "slug": "17-frumusetea-ii-8e90a052-c8ef-46d2-9f37-9c1090ef71ed",
+    "title": "9. Frumusețea II",
+    "description": ".",
+    "available": false,
+    "pdf": "/pdfs/artwork-8e90a052-c8ef-46d2-9f37-9c1090ef71ed.pdf",
+    "thumbnail": "/images/artwork-8e90a052-c8ef-46d2-9f37-9c1090ef71ed.png"
   },
   {
     "id": "artwork-e0a88f85-ba12-4232-b344-1067c10009ee",
@@ -135,21 +135,21 @@
     "thumbnail": "/images/artwork-73be1d68-4eeb-4fd7-aea7-c5970283a83a.png"
   },
   {
-    "id": "artwork-bea1aa17-2135-49ed-8409-59989f57c854",
-    "slug": "16-frumusetea-bea1aa17-2135-49ed-8409-59989f57c854",
-    "title": "16. Frumusețea I",
-    "description": ".",
-    "available": false,
-    "pdf": "/pdfs/artwork-dd12b605-8c30-492f-bc74-395855cdee9a.pdf",
-    "thumbnail": "/images/artwork-dd12b605-8c30-492f-bc74-395855cdee9a.png"
+    "id": "artwork-6ef6f1a4-7fd5-4601-80c9-74c6aed1a96d",
+    "slug": "l5-6ef6f1a4-7fd5-4601-80c9-74c6aed1a96d",
+    "title": "16. Autoportret cu cățel",
+    "description": "ulei pe pânză, 1 X 1,70 m",
+    "pdf": "/pdfs/artwork-6ef6f1a4-7fd5-4601-80c9-74c6aed1a96d.pdf",
+    "thumbnail": "/images/artwork-6ef6f1a4-7fd5-4601-80c9-74c6aed1a96d.png",
+    "available": true
   },
   {
-    "id": "artwork-8e90a052-c8ef-46d2-9f37-9c1090ef71ed",
-    "slug": "17-frumusetea-ii-8e90a052-c8ef-46d2-9f37-9c1090ef71ed",
-    "title": "17. Frumusețea II",
-    "description": ".",
-    "available": false,
-    "pdf": "/pdfs/artwork-8e90a052-c8ef-46d2-9f37-9c1090ef71ed.pdf",
-    "thumbnail": "/images/artwork-8e90a052-c8ef-46d2-9f37-9c1090ef71ed.png"
+    "id": "artwork-13974ca4-a219-437c-8024-9a0eca4ebe65",
+    "slug": "l9-13974ca4-a219-437c-8024-9a0eca4ebe65",
+    "title": "17. România mea perfectă",
+    "description": "ulei pe pânză, 1 X 1 m",
+    "pdf": "/pdfs/artwork-13974ca4-a219-437c-8024-9a0eca4ebe65.pdf",
+    "thumbnail": "/images/artwork-13974ca4-a219-437c-8024-9a0eca4ebe65.png",
+    "available": true
   }
 ]
