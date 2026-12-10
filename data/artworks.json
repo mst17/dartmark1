@@ -124,5 +124,32 @@
     "pdf": "/pdfs/artwork-93ae82f5-edf5-40a7-96dd-1e056527482f.pdf",
     "thumbnail": "/images/artwork-93ae82f5-edf5-40a7-96dd-1e056527482f.png",
     "available": true
+  },
+  {
+    "id": "artwork-73be1d68-4eeb-4fd7-aea7-c5970283a83a",
+    "slug": "15-dumnezeu-sunind-la-suport-tehnic-ikea-73be1d68-4eeb-4fd7-aea7-c5970283a83a",
+    "title": "15. Dumnezeu sunînd la suport tehnic Ikea",
+    "description": ".",
+    "available": true,
+    "pdf": "/pdfs/artwork-73be1d68-4eeb-4fd7-aea7-c5970283a83a.pdf",
+    "thumbnail": "/images/artwork-73be1d68-4eeb-4fd7-aea7-c5970283a83a.png"
+  },
+  {
+    "id": "artwork-bea1aa17-2135-49ed-8409-59989f57c854",
+    "slug": "16-frumusetea-bea1aa17-2135-49ed-8409-59989f57c854",
+    "title": "16. Frumusețea I",
+    "description": ".",
+    "available": false,
+    "pdf": "/pdfs/artwork-dd12b605-8c30-492f-bc74-395855cdee9a.pdf",
+    "thumbnail": "/images/artwork-dd12b605-8c30-492f-bc74-395855cdee9a.png"
+  },
+  {
+    "id": "artwork-8e90a052-c8ef-46d2-9f37-9c1090ef71ed",
+    "slug": "17-frumusetea-ii-8e90a052-c8ef-46d2-9f37-9c1090ef71ed",
+    "title": "17. Frumusețea II",
+    "description": ".",
+    "available": false,
+    "pdf": "/pdfs/artwork-8e90a052-c8ef-46d2-9f37-9c1090ef71ed.pdf",
+    "thumbnail": "/images/artwork-8e90a052-c8ef-46d2-9f37-9c1090ef71ed.png"
   }
 ]
