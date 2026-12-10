@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import ArtworkAvailability from "@/components/ArtworkAvailability";
 import type { Artwork } from "@/lib/artworks";
 
 export default function ArtworkCard({ artwork, catalogueQuery = "" }: { artwork: Artwork; catalogueQuery?: string }) {
@@ -35,7 +36,7 @@ export default function ArtworkCard({ artwork, catalogueQuery = "" }: { artwork:
           <h2>{artwork.title}</h2>
           <p className="artwork-description">{artwork.description}</p>
           <div className="card-meta">
-            <p className="document-label">Document PDF disponibil</p>
+            <ArtworkAvailability available={artwork.available} />
             <span className="card-action">Vezi lucrarea <span aria-hidden="true">↗</span></span>
           </div>
         </div>

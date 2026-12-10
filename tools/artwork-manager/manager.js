@@ -3,6 +3,7 @@ const form=document.querySelector('#artwork-form');
 const title=document.querySelector('#title');
 const description=document.querySelector('#description');
 const pdf=document.querySelector('#pdf');
+const available=document.querySelector('#available');
 const status=document.querySelector('#status');
 const list=document.querySelector('#artworks');
 let state;
@@ -17,7 +18,7 @@ function reset() {
 }
 function setBusy(value) {
   busy=value;
-  for(const control of document.querySelectorAll('button,input,textarea'))control.disabled=value;
+  for(const control of document.querySelectorAll('button,input,textarea,select'))control.disabled=value;
 }
 function draw() {
   list.replaceChildren();
@@ -30,13 +31,14 @@ function draw() {
     const body=document.createElement('div');
     const heading=document.createElement('h3');heading.textContent=artwork.title;
     const text=document.createElement('p');text.textContent=artwork.description;
+    const availability=document.createElement('p');availability.textContent=artwork.available?'Disponibil':'Indisponibil';
     const path=document.createElement('p');path.textContent='/artworks/'+artwork.slug+'/';
     const link=document.createElement('a');link.textContent='Deschide PDF-ul';link.href='/assets'+artwork.pdf;link.target='_blank';link.rel='noopener noreferrer';
     const actions=document.createElement('div');actions.className='actions';
     const edit=document.createElement('button');edit.type='button';edit.textContent='Editează';edit.className='secondary';edit.setAttribute('aria-label','Editează: '+artwork.title);
     edit.addEventListener('click',()=>{
       if(busy)return;
-      editing=artwork.id;title.value=artwork.title;description.value=artwork.description;pdf.value='';pdf.required=false;
+      editing=artwork.id;title.value=artwork.title;description.value=artwork.description;available.value=String(artwork.available);pdf.value='';pdf.required=false;
       document.querySelector('#form-heading').textContent='Editează lucrarea';document.querySelector('#pdf-note').textContent='(opțional: înlocuiește documentul)';document.querySelector('#cancel').hidden=false;
       title.focus();form.scrollIntoView({block:'start'});
     });
@@ -45,7 +47,7 @@ function draw() {
       if(busy || !window.confirm(`Ștergi lucrarea „${artwork.title}”? Aceasta va dispărea din catalog. Fișierele care nu mai sunt folosite vor fi mutate în directorul local de recuperare.`))return;
       await save({action:'delete',id:artwork.id,confirm:true});
     });
-    actions.append(edit,remove);body.append(heading,text,path,link,actions);item.append(body);list.append(item);
+    actions.append(edit,remove);body.append(heading,text,availability,path,link,actions);item.append(body);list.append(item);
   }
 }
 async function load(initial=false) {
@@ -76,7 +78,7 @@ form.addEventListener('submit',async event=>{
   try {
     const file=pdf.files[0];
     if(file && file.size>20*1024*1024)throw new Error('Fișierul depășește limita de 20 MB.');
-    await save({action:editing?'edit':'create',id:editing,title:title.value,description:description.value,pdf:file?{name:file.name,base64:await encode(file)}:undefined});
+    await save({action:editing?'edit':'create',id:editing,title:title.value,description:description.value,available:available.value==='true',pdf:file?{name:file.name,base64:await encode(file)}:undefined});
   }catch(error){message(error.message,true);}
 });
 document.querySelector('#cancel').addEventListener('click',reset);

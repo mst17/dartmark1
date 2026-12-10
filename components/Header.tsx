@@ -6,8 +6,8 @@ export default function Header() {
   const hasBranding = Boolean(siteBranding.title || siteBranding.logoSrc);
   const branding = (
     <>
-      <span className="logo-slot">
-        {siteBranding.logoSrc && (
+      {siteBranding.logoSrc && (
+        <span className="logo-slot">
           <Image
             className="logo-image"
             src={siteBranding.logoSrc}
@@ -16,8 +16,8 @@ export default function Header() {
             height={64}
             unoptimized
           />
-        )}
-      </span>
+        </span>
+      )}
       <span className="brand-title">{siteBranding.title}</span>
     </>
   );
@@ -38,6 +38,9 @@ export default function Header() {
             {branding}
           </div>
         )}
+        <p className="reservation-information">
+          Pentru rezervări: <a href={`mailto:${siteBranding.reservationEmail}`}>{siteBranding.reservationEmail}</a>
+        </p>
       </div>
     </header>
   );

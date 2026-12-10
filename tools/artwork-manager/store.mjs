@@ -109,6 +109,7 @@ export function createStore({ root = projectRoot, generateThumbnail = createThum
       if (input.action !== 'create' && index < 0) throw new ManagerError('Lucrarea nu a fost găsită.', 404);
       if (input.action === 'delete' && input.confirm !== true) throw new ManagerError('Ștergerea trebuie confirmată explicit.');
       if (input.action !== 'delete') {
+        if (input.available !== undefined && typeof input.available !== 'boolean') throw new ManagerError('Disponibilitatea trebuie să fie Disponibil sau Indisponibil.');
         if (typeof input.title !== 'string' || !input.title.trim() || input.title.length > 200) throw new ManagerError('Titlul este obligatoriu și poate avea cel mult 200 de caractere.');
         if (typeof input.description !== 'string' || !input.description.trim() || input.description.length > 10000) throw new ManagerError('Descrierea este obligatorie și poate avea cel mult 10.000 de caractere.');
       }
@@ -119,11 +120,11 @@ export function createStore({ root = projectRoot, generateThumbnail = createThum
       let record;
       if (input.action === 'create') {
         const stem = input.title.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60).replace(/-$/, '') || 'lucrare';
-        record = { id: `artwork-${token}`, slug: `${stem}-${token}`, title: input.title.trim(), description: input.description.trim() };
+        record = { id: `artwork-${token}`, slug: `${stem}-${token}`, title: input.title.trim(), description: input.description.trim(), available: input.available ?? true };
         candidate.push(record);
       } else if (input.action === 'delete') candidate.splice(index, 1);
       else {
-        record = { ...previous, title: input.title.trim(), description: input.description.trim() };
+        record = { ...previous, title: input.title.trim(), description: input.description.trim(), available: input.available ?? previous.available };
         candidate[index] = record;
       }
       stage = await fs.mkdtemp(resolve(workRoot, 'transaction-'));

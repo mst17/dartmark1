@@ -1,6 +1,6 @@
 # DartMark
 
-Internal project name. The public placeholder is **Catalog de artă**. This
+Internal project name. The public identity is **TETELU — Dragoș Mușat**. This
 repository is independent of Outwhere. The website is entirely static; the
 artwork manager is a separate local authoring utility.
 
@@ -179,7 +179,10 @@ Romanian explanation and leave existing data intact.
    `public/pdfs/`, renders its first page into `public/images/` and adds the JSON
    record. No manual filename, slug, ID or thumbnail entry is needed.
 2. **Edit:** select **Editează** on an existing record. Change its text and save.
-   Leave the PDF field empty to keep the current document. IDs, permanent slugs
+   Choose **Disponibil** or **Indisponibil** in the availability selector. New
+   artworks default to Disponibil; either state may be selected before saving.
+   Leave the PDF field empty to keep the current document. Availability-only
+   edits do not render or replace thumbnails. IDs, permanent slugs
    and catalogue order are preserved.
 3. **Replace:** while editing, choose another PDF. Its thumbnail is regenerated
    automatically; the artwork URL remains unchanged.
@@ -288,18 +291,15 @@ above it on tablet/mobile, keeping the direct PDF link early in keyboard and
 reading order. The shared header and 404 page use the same spacing and typography.
 A keyboard-visible skip link targets the main content on every page.
 
-### Future branding
+### Branding configuration
 
 Edit `lib/site-branding.ts` to populate `title`, `logoSrc` and `logoAlt`.
-All three are intentionally empty. The shared `components/Header.tsx` reserves
-space for the logo and title without displaying a provisional mark or creating
-an empty focusable link. Once configured, the branding links back to the catalogue.
+The title is TETELU; logo fields remain empty. The shared `components/Header.tsx` renders the title only, without an empty logo slot. The branding links back to the catalogue.
 
 Place a web-compatible logo asset in `public/` and use its local URL as `logoSrc`,
 for example `/images/logo.svg`. Use SVG, PNG or WebP; convert a supplied PDF to an
 appropriate web image before adding it. Logo rendering is unoptimized, so it
-does not require a runtime image service. The page heading and metadata retain
-the neutral Romanian catalogue name until public naming is decided.
+does not require a runtime image service. The catalogue heading remains Catalog de artă; page metadata uses the final identity.
 
 ## Data and assets
 
@@ -312,7 +312,8 @@ the neutral Romanian catalogue name until public naming is decided.
 - `public/images/`: optional thumbnails; create this folder when needed.
 - `scripts/validate-artworks.mjs`: development/build-time data and asset checks.
 
-Required record fields: `id`, `slug`, `title`, `description`, `pdf`.
+Required record fields: `id`, `slug`, `title`, `description`, `pdf`, `available`.
+`available` is a boolean, never a string. All 14 current artworks start as `true`.
 `thumbnail` is optional: omit the field when there is no image, rather than
 supplying null, an empty string or a nonexistent path. IDs and slugs must be
 unique. Slugs use lowercase letters/digits separated by hyphens; keep published
@@ -387,5 +388,63 @@ pane remained blank; PDF HTTP access passed, while native Safari/iPhone viewing
 still needs a device check. The manager regression test was updated to use the
 current catalogue's PDFs rather than removed original sample filenames.
 
-Stop after Milestone 4.3. Hosting, deployment and domains require a later task;
-no automatic commits or pushes.
+Production export was completed in Milestone 4.3. Publication and infrastructure
+changes require explicit authorization; there are no automatic commits or pushes.
+
+## Final branding and artwork content — Milestone 4.7
+
+The shared header displays TETELU on the left and the reservation email on the
+right, using the existing page margins, font and secondary text colour. Mobile
+layouts wrap naturally. Optional local logo configuration remains supported;
+no logo slot is rendered while `logoSrc` is empty.
+
+The 14 final titles/descriptions are matched through the original L-number
+identifiers/slugs and unchanged asset associations. IDs, slugs, order, PDFs and
+thumbnails are preserved. Catalogue counts use `14 Lucrări`, `1 Lucrare` or
+`0 Lucrări`. Each card and detail page shows a small green/red dot plus
+Disponibil/Indisponibil text; availability never prevents viewing documents.
+
+`Artwork.available` and the shared validator require a boolean. The manager
+selector submits a boolean. Omitted availability defaults to true for creation
+and preserves the current value for edits, while malformed values are rejected.
+Manager tests cover both states, default creation, invalid values, persistence,
+and availability-only edits with a renderer that must never be called.
+
+Native Next.js metadata uses the final homepage title and description. Artwork
+metadata omits only the leading display sequence number and appends `| TETELU`.
+Descriptions come from the corresponding records. The verified bare-domain
+redirect resolves to **https://www.tetelu.ro/**; that origin is used in
+`metadataBase`, with a separate canonical path per page and no pagination query.
+Public artwork/home pages have no noindex directive; missing-page behaviour is
+left to Next.js. The Romanian document language remains `ro`.
+
+`app/icon.svg` and the 16/32/48px `app/favicon.ico` provide a local black T on
+white, using a simple sans-serif outline. Native file conventions add the icon
+metadata and export both files. No runtime font service, image generation,
+tracking, extra packages or SEO library is required.
+
+Rebuild and review with `npm run build` then `npm run preview`. Changes remain
+local until explicitly committed and published in a separate step. Domain,
+DNS, Vercel and security settings are not changed by this milestone.
+
+Milestone 4.7 verification passed lint, TypeScript, data validation, manager,
+pagination and static preview tests, production builds, export audit and Git
+whitespace checks. Generated HTML was checked for every artwork's title,
+description, canonical, availability and PDF association, plus homepage metadata,
+indexability, `lang="ro"` and native favicon links/assets. All original PDF and
+thumbnail bytes, identifiers, URLs and record order were preserved.
+
+Local static-preview browser checks confirmed header margins and mailto target,
+mobile stacking/no overlap at 320/375/768px, both coloured dots with text,
+manager availability-only editing, persistence after builds, pagination, direct
+artwork refresh and catalogue return/Back/Forward state. All 14 records were
+restored to Disponibil, and temporary availability recovery copies were removed.
+All artwork/asset/favicon HTTP requests and PDF byte ranges passed. Public and
+manager browser console checks returned no errors. Native PDF rendering still
+varies by browser; actual Safari/iPhone viewing was not verified in this run.
+
+The first TypeScript run encountered old duplicate generated `.next` type files;
+those ignored duplicates were removed. The favicon was corrected to RGBA after
+Next.js rejected RGB ICO data. Final checks passed with both issues resolved.
+No dependencies, production configuration, security headers, DNS or hosting
+settings were changed, and no commit, push or deployment was performed.

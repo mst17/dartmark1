@@ -28,22 +28,27 @@ test('local artwork transactions and real PDF thumbnails', { timeout: 240000 }, 
     const initial=await store.read();
     const first=await store.mutate({action:'create',version:initial.version,title:'Știință și artă',description:'Temporary transaction test',pdf});
     const a=first.artworks.at(-1);
+    assert.equal(a.available,true);
     assert.match(a.slug,/^stiinta-si-arta-/);assert.match(a.id,/^artwork-/);
     const png=await fs.readFile(resolve(root,'public'+a.thumbnail));
     assert.ok(png.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])));
     assert.ok(png.readUInt32BE(16)>0 && png.readUInt32BE(20)>0);
-    const second=await store.mutate({action:'create',version:first.version,title:'Știință și artă',description:'Duplicate filename test',pdf});
-    const b=second.artworks.at(-1);assert.notEqual(a.id,b.id);assert.notEqual(a.slug,b.slug);assert.notEqual(a.pdf,b.pdf);
+    const second=await store.mutate({action:'create',version:first.version,title:'Știință și artă',description:'Duplicate filename test',available:false,pdf});
+    const b=second.artworks.at(-1);assert.equal(b.available,false);assert.notEqual(a.id,b.id);assert.notEqual(a.slug,b.slug);assert.notEqual(a.pdf,b.pdf);
     assert.ok((await fs.readFile(resolve(root,'public'+a.pdf))).equals(sample));
-    const edited=await store.mutate({action:'edit',id:a.id,version:second.version,title:'Titlu nou',description:'Descriere nouă'});
-    const edit=edited.artworks.find(x=>x.id===a.id);assert.equal(edit.slug,a.slug);assert.equal(edit.pdf,a.pdf);assert.equal(edit.thumbnail,a.thumbnail);
+    const edited=await store.mutate({action:'edit',id:a.id,version:second.version,title:'Titlu nou',description:'Descriere nouă',available:false});
+    const edit=edited.artworks.find(x=>x.id===a.id);assert.equal(edit.available,false);assert.equal(edit.slug,a.slug);assert.equal(edit.pdf,a.pdf);assert.equal(edit.thumbnail,a.thumbnail);
     await unchanged(()=>store.mutate({action:'edit',id:a.id,version:first.version,title:'Stale',description:'Stale'}));
     const replacement=await store.mutate({action:'edit',id:a.id,version:edited.version,title:'Înlocuit',description:'PDF înlocuit',pdf:{...pdf,base64:(await fs.readFile(resolve(projectRoot,'public'+original[1].pdf))).toString('base64')}});
-    const replaced=replacement.artworks.find(x=>x.id===a.id);assert.equal(replaced.slug,a.slug);assert.notEqual(replaced.pdf,a.pdf);
+    const replaced=replacement.artworks.find(x=>x.id===a.id);assert.equal(replaced.available,false);assert.equal(replaced.slug,a.slug);assert.notEqual(replaced.pdf,a.pdf);
     await assert.rejects(()=>fs.access(resolve(root,'public'+a.pdf)));
     await unchanged(()=>store.mutate({action:'delete',id:a.id,version:replacement.version}));
     for(const bad of [{name:'a.pdf',base64:Buffer.from('not a PDF').toString('base64')},{...pdf,name:'../escape.pdf'},{name:'a.pdf',base64:Buffer.from('%PDF-1.4\nNot a real PDF\n%%EOF\n').toString('base64')}]) {
       await unchanged(()=>store.mutate({action:'create',version:replacement.version,title:'Invalid',description:'Invalid',pdf:bad}));
+    }
+    for(const available of ['false',null,0,{}]) {
+      await unchanged(()=>store.mutate({action:'edit',id:a.id,version:replacement.version,title:'Invalid',description:'Invalid',available}));
+      await unchanged(()=>store.mutate({action:'create',version:replacement.version,title:'Invalid',description:'Invalid',available,pdf}));
     }
     const failed=createStore({root,generateThumbnail:async(_input,output)=>{await fs.writeFile(output,'partial');throw new ManagerError('Forced thumbnail failure');}});
     await unchanged(()=>failed.mutate({action:'create',version:replacement.version,title:'Failure',description:'Failure',pdf}));
@@ -63,7 +68,21 @@ test('local artwork transactions and real PDF thumbnails', { timeout: 240000 }, 
     for(const id of [a.id,b.id]) state=await store.mutate({action:'delete',id,version:state.version,confirm:true});
     assert.equal(state.artworks.length,fixture.length-2);
     assert.equal((await fs.readdir(resolve(root,'.artwork-manager'))).filter(name=>name.startsWith('transaction-')).length,0);
+    // Availability-only edits must never call the thumbnail renderer or touch assets.
+    const noRenderer=createStore({root,generateThumbnail:async()=>{throw new Error('Renderer must not run for availability edits');}});
+    const assetsBefore=await files();
+    const remaining=state.artworks[0];
+    const statusChange=await noRenderer.mutate({action:'edit',id:remaining.id,version:state.version,title:remaining.title,description:remaining.description,available:false});
+    const changed=statusChange.artworks.find(x=>x.id===remaining.id);
+    assert.equal(changed.available,false);assert.equal(changed.slug,remaining.slug);
+    assert.equal(changed.pdf,remaining.pdf);assert.equal(changed.thumbnail,remaining.thumbnail);
+    assert.equal(await files(),assetsBefore);
+    assert.equal((await noRenderer.read()).artworks.find(x=>x.id===remaining.id).available,false);
     const valid=await fs.readFile(dataPath,'utf8');
+    for(const available of [undefined,null,'true',1]) {
+      await fs.writeFile(dataPath,JSON.stringify([{...remaining,available}]));
+      await assert.rejects(()=>store.read());
+    }
     await fs.writeFile(dataPath,'{broken');await assert.rejects(()=>store.read());assert.equal(await fs.readFile(dataPath,'utf8'),'{broken');
     await fs.writeFile(dataPath,JSON.stringify([fixture[2],fixture[2]]));await assert.rejects(()=>store.read());
     await fs.writeFile(dataPath,valid);

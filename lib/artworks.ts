@@ -5,6 +5,7 @@ export interface Artwork {
   readonly slug: string;
   readonly title: string;
   readonly description: string;
+  readonly available: boolean;
   readonly pdf: string;
   readonly thumbnail?: string;
 }

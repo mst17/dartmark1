@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import ArtworkAvailability from "@/components/ArtworkAvailability";
+import { siteBranding } from "@/lib/site-branding";
 import CatalogueBackLink from "@/components/CatalogueBackLink";
 import { notFound } from "next/navigation";
 import { getArtworkBySlug, getArtworks } from "@/lib/artworks";
@@ -20,8 +22,9 @@ export async function generateMetadata({
   if (!artwork) notFound();
 
   return {
-    title: `${artwork.title} | Catalog de artă`,
+    title: `${artwork.title.replace(/^\d+\.\s+/, "")} | ${siteBranding.title}`,
     description: artwork.description,
+    alternates: { canonical: `/artworks/${artwork.slug}/` },
   };
 }
 
@@ -42,6 +45,7 @@ export default async function ArtworkPage({ params }: ArtworkPageProps) {
           <header className="artwork-header">
             <h1>{artwork.title}</h1>
             <p>{artwork.description}</p>
+            <div className="artwork-detail-availability"><ArtworkAvailability available={artwork.available} /></div>
           </header>
           <section className="document-information" aria-labelledby="document-heading">
             <h2 id="document-heading">Document PDF</h2>

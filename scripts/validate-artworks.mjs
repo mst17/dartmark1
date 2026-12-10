@@ -52,6 +52,9 @@ export function validateCatalogue(records, { projectRoot = root, assetOverrides 
         fail(`${label}: ${field} must be a non-empty string`);
       }
     }
+    if (typeof artwork.available !== "boolean") {
+      fail(`${label}: available must be a boolean`);
+    }
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(artwork.slug)) {
       fail(`${label}: slug must contain lowercase words or digits separated by hyphens`);
     }

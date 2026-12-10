@@ -2,113 +2,127 @@
   {
     "id": "artwork-c3bd27b8-ee0b-47e1-a134-32fd454cc796",
     "slug": "l1-c3bd27b8-ee0b-47e1-a134-32fd454cc796",
-    "title": "L1",
-    "description": "O abordare contemporana asupra... a ceva.... e si Isus acolo?",
+    "title": "1. AI Glitch No. 5 - Propaganda",
+    "description": "tuș și ulei pe pânză, 50 X 60 cm",
     "pdf": "/pdfs/artwork-c3bd27b8-ee0b-47e1-a134-32fd454cc796.pdf",
-    "thumbnail": "/images/artwork-c3bd27b8-ee0b-47e1-a134-32fd454cc796.png"
+    "thumbnail": "/images/artwork-c3bd27b8-ee0b-47e1-a134-32fd454cc796.png",
+    "available": true
   },
   {
     "id": "artwork-473f11b5-35f4-48ed-83be-5fcdb2367561",
     "slug": "l2-473f11b5-35f4-48ed-83be-5fcdb2367561",
-    "title": "L2",
-    "description": ".",
+    "title": "2. Isus apărat de girafe",
+    "description": "ulei pe pânză, 1,10 X 1 m",
     "pdf": "/pdfs/artwork-473f11b5-35f4-48ed-83be-5fcdb2367561.pdf",
-    "thumbnail": "/images/artwork-473f11b5-35f4-48ed-83be-5fcdb2367561.png"
+    "thumbnail": "/images/artwork-473f11b5-35f4-48ed-83be-5fcdb2367561.png",
+    "available": true
   },
   {
     "id": "artwork-1e26071b-d631-41b7-a288-0a9d7d71f43e",
     "slug": "l3-1e26071b-d631-41b7-a288-0a9d7d71f43e",
-    "title": "L3",
-    "description": ".",
+    "title": "3. Secretul patriarhului",
+    "description": "ulei pe pânză, 1,20 X 1 m",
     "pdf": "/pdfs/artwork-1e26071b-d631-41b7-a288-0a9d7d71f43e.pdf",
-    "thumbnail": "/images/artwork-1e26071b-d631-41b7-a288-0a9d7d71f43e.png"
+    "thumbnail": "/images/artwork-1e26071b-d631-41b7-a288-0a9d7d71f43e.png",
+    "available": true
   },
   {
     "id": "artwork-ddc3241c-6bef-47ca-b9b3-c5967c7dd064",
     "slug": "l4-ddc3241c-6bef-47ca-b9b3-c5967c7dd064",
-    "title": "L4",
-    "description": ".",
+    "title": "4. Biserica și originea lumii",
+    "description": "ulei pe pânză, 1,20 X 1,20 m",
     "pdf": "/pdfs/artwork-ddc3241c-6bef-47ca-b9b3-c5967c7dd064.pdf",
-    "thumbnail": "/images/artwork-ddc3241c-6bef-47ca-b9b3-c5967c7dd064.png"
+    "thumbnail": "/images/artwork-ddc3241c-6bef-47ca-b9b3-c5967c7dd064.png",
+    "available": true
   },
   {
     "id": "artwork-6ef6f1a4-7fd5-4601-80c9-74c6aed1a96d",
     "slug": "l5-6ef6f1a4-7fd5-4601-80c9-74c6aed1a96d",
-    "title": "L5",
-    "description": ".",
+    "title": "5. Autoportret cu cățel",
+    "description": "ulei pe pânză, 1 X 1,70 m",
     "pdf": "/pdfs/artwork-6ef6f1a4-7fd5-4601-80c9-74c6aed1a96d.pdf",
-    "thumbnail": "/images/artwork-6ef6f1a4-7fd5-4601-80c9-74c6aed1a96d.png"
+    "thumbnail": "/images/artwork-6ef6f1a4-7fd5-4601-80c9-74c6aed1a96d.png",
+    "available": true
   },
   {
     "id": "artwork-0430ab3d-e036-45f0-b7ba-0b9c2763abac",
     "slug": "l6-0430ab3d-e036-45f0-b7ba-0b9c2763abac",
-    "title": "L6",
-    "description": ".",
+    "title": "6. AI Glitch No. 4",
+    "description": "tuș pe pânză, 40 X 50 cm",
     "pdf": "/pdfs/artwork-0430ab3d-e036-45f0-b7ba-0b9c2763abac.pdf",
-    "thumbnail": "/images/artwork-0430ab3d-e036-45f0-b7ba-0b9c2763abac.png"
+    "thumbnail": "/images/artwork-0430ab3d-e036-45f0-b7ba-0b9c2763abac.png",
+    "available": true
   },
   {
     "id": "artwork-7b5c4663-ba1e-4a3f-964f-6859e838b8f8",
     "slug": "l7-7b5c4663-ba1e-4a3f-964f-6859e838b8f8",
-    "title": "L7",
-    "description": ".",
+    "title": "7. Flori Gheniale",
+    "description": "ulei pe pânză, 1 X 0,70 m",
     "pdf": "/pdfs/artwork-7b5c4663-ba1e-4a3f-964f-6859e838b8f8.pdf",
-    "thumbnail": "/images/artwork-7b5c4663-ba1e-4a3f-964f-6859e838b8f8.png"
+    "thumbnail": "/images/artwork-7b5c4663-ba1e-4a3f-964f-6859e838b8f8.png",
+    "available": true
   },
   {
     "id": "artwork-4e9c5223-2dcc-473f-ba42-cdf1aa952d4e",
     "slug": "l8-4e9c5223-2dcc-473f-ba42-cdf1aa952d4e",
-    "title": "L8",
-    "description": ".",
+    "title": "8. Iluzie optică la Muntele Athos",
+    "description": "ulei pe pânză, 1 X 1,10 m",
     "pdf": "/pdfs/artwork-4e9c5223-2dcc-473f-ba42-cdf1aa952d4e.pdf",
-    "thumbnail": "/images/artwork-4e9c5223-2dcc-473f-ba42-cdf1aa952d4e.png"
+    "thumbnail": "/images/artwork-4e9c5223-2dcc-473f-ba42-cdf1aa952d4e.png",
+    "available": true
   },
   {
     "id": "artwork-13974ca4-a219-437c-8024-9a0eca4ebe65",
     "slug": "l9-13974ca4-a219-437c-8024-9a0eca4ebe65",
-    "title": "L9",
-    "description": ".",
+    "title": "9. România mea perfectă",
+    "description": "ulei pe pânză, 1 X 1 m",
     "pdf": "/pdfs/artwork-13974ca4-a219-437c-8024-9a0eca4ebe65.pdf",
-    "thumbnail": "/images/artwork-13974ca4-a219-437c-8024-9a0eca4ebe65.png"
+    "thumbnail": "/images/artwork-13974ca4-a219-437c-8024-9a0eca4ebe65.png",
+    "available": true
   },
   {
     "id": "artwork-e0a88f85-ba12-4232-b344-1067c10009ee",
     "slug": "l10-e0a88f85-ba12-4232-b344-1067c10009ee",
-    "title": "L10",
-    "description": ".",
+    "title": "10. Eric Prydz’s AI Glitch Gym",
+    "description": "cărbune pe hârtie; 30 X 42 cm",
     "pdf": "/pdfs/artwork-e0a88f85-ba12-4232-b344-1067c10009ee.pdf",
-    "thumbnail": "/images/artwork-e0a88f85-ba12-4232-b344-1067c10009ee.png"
+    "thumbnail": "/images/artwork-e0a88f85-ba12-4232-b344-1067c10009ee.png",
+    "available": true
   },
   {
     "id": "artwork-d91956dc-d82f-485e-b8e6-e42b27d6549a",
     "slug": "l11-d91956dc-d82f-485e-b8e6-e42b27d6549a",
-    "title": "L11",
-    "description": ".",
+    "title": "11. AI Glitch No. 6 - The Future of Housing",
+    "description": "cărbune pe hârtie, 30 X 42 cm",
     "pdf": "/pdfs/artwork-d91956dc-d82f-485e-b8e6-e42b27d6549a.pdf",
-    "thumbnail": "/images/artwork-d91956dc-d82f-485e-b8e6-e42b27d6549a.png"
+    "thumbnail": "/images/artwork-d91956dc-d82f-485e-b8e6-e42b27d6549a.png",
+    "available": true
   },
   {
     "id": "artwork-bde67252-32f9-4779-8509-81533ac00da1",
     "slug": "l12-bde67252-32f9-4779-8509-81533ac00da1",
-    "title": "L12",
-    "description": ".",
+    "title": "12. AI Glitch No. 1 - Gaza",
+    "description": "cărbune pe hârtie, 21 X 29 cm",
     "pdf": "/pdfs/artwork-bde67252-32f9-4779-8509-81533ac00da1.pdf",
-    "thumbnail": "/images/artwork-bde67252-32f9-4779-8509-81533ac00da1.png"
+    "thumbnail": "/images/artwork-bde67252-32f9-4779-8509-81533ac00da1.png",
+    "available": true
   },
   {
     "id": "artwork-00b7693c-1bda-4b9d-8689-e2e54559c4f2",
     "slug": "l13-00b7693c-1bda-4b9d-8689-e2e54559c4f2",
-    "title": "L13",
-    "description": ".",
+    "title": "13. The 2 Popes Pius XII (view from inside)",
+    "description": "tuș pe hârtie, 21 X 29 cm",
     "pdf": "/pdfs/artwork-00b7693c-1bda-4b9d-8689-e2e54559c4f2.pdf",
-    "thumbnail": "/images/artwork-00b7693c-1bda-4b9d-8689-e2e54559c4f2.png"
+    "thumbnail": "/images/artwork-00b7693c-1bda-4b9d-8689-e2e54559c4f2.png",
+    "available": true
   },
   {
     "id": "artwork-93ae82f5-edf5-40a7-96dd-1e056527482f",
     "slug": "l14-93ae82f5-edf5-40a7-96dd-1e056527482f",
-    "title": "L14",
-    "description": ".",
+    "title": "14. AI Glitch No. 3 - The City",
+    "description": "tuș și cărbune pe hârtie, 21 X 29 cm",
     "pdf": "/pdfs/artwork-93ae82f5-edf5-40a7-96dd-1e056527482f.pdf",
-    "thumbnail": "/images/artwork-93ae82f5-edf5-40a7-96dd-1e056527482f.png"
+    "thumbnail": "/images/artwork-93ae82f5-edf5-40a7-96dd-1e056527482f.png",
+    "available": true
   }
 ]

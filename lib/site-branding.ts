@@ -1,7 +1,8 @@
-// Leave these empty until the public identity is supplied.
-// logoSrc should be a local web image (SVG, PNG, WebP, etc.), not a PDF.
+// Use a local web image (SVG, PNG, WebP, etc.) for a future logo, not a PDF.
 export const siteBranding = {
-  title: "",
+  title: "TETELU",
   logoSrc: "",
   logoAlt: "",
+  reservationEmail: "musatu@gmail.com",
+  origin: "https://www.tetelu.ro",
 };

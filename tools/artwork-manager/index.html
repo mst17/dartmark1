@@ -17,6 +17,8 @@
       <form id="artwork-form">
         <label for="title">Titlu</label><input id="title" name="title" required maxlength="200">
         <label for="description">Descriere</label><textarea id="description" name="description" required maxlength="10000" rows="7"></textarea>
+        <label for="available">Disponibilitate</label>
+        <select id="available" name="available"><option value="true">Disponibil</option><option value="false">Indisponibil</option></select>
         <label for="pdf">Document PDF <span id="pdf-note">(obligatoriu)</span></label>
         <input id="pdf" name="pdf" type="file" accept=".pdf,application/pdf" required>
         <p>Maximum 20 MB. Miniatura primei pagini se generează automat. La editare, lasă fișierul neselectat pentru a păstra PDF-ul curent.</p>
